@@ -1,0 +1,47 @@
+{
+  "name": "Управление бизнесом",
+  "description": "Четырёхлетний онлайн-бакалавриат НИУ ВШЭ в Перми по направлению «Менеджмент». Студенты изучают маркетинг, финансы, аналитику и управление проектами. На практических заданиях они разбирают работу компаний и разрабатывают свои бизнес-проекты.",
+  "url": "https://perm.hse.ru/ba/businessonline/",
+  "people": [
+    {
+      "name": "Шевцов Александр Вячеславович",
+      "role": "Студент · УБ-25-2",
+      "photo": "images/student.jpg",
+      "email": "avshevtsov@edu.hse.ru",
+      "links": [
+        {
+          "label": "КР‑1",
+          "url": "https://shefchik272.github.io/ragdoll-kr1/"
+        },
+        {
+          "label": "КР‑2",
+          "url": "index.html"
+        }
+      ]
+    },
+    {
+      "name": "Артемьев Дмитрий Геннадьевич",
+      "role": "Академический руководитель",
+      "photo": "images/artemev.jpg",
+      "email": "dartemev@hse.ru",
+      "links": [
+        {
+          "label": "Профиль на сайте ВШЭ",
+          "url": "https://www.hse.ru/staff/dart"
+        }
+      ]
+    },
+    {
+      "name": "Рудник Софья Константиновна",
+      "role": "Менеджер программы",
+      "photo": "images/rudnik.jpg",
+      "email": "SKRudnik@hse.ru",
+      "links": [
+        {
+          "label": "Профиль на сайте ВШЭ",
+          "url": "https://www.hse.ru/org/persons/46737276"
+        }
+      ]
+    }
+  ]
+}

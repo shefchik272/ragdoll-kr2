@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Страница об образовательной программе. Program.js загружает описание и карточки людей из data/program.json. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <!-- Браузер на телефоне использует ширину устройства. По ней Bootstrap выбирает раскладку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моя ОП — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <!-- Сначала подключается Bootstrap, затем style.css с нашими цветами и шрифтом. -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Скрипт Bootstrap управляет мобильным меню. defer откладывает запуск до разбора HTML. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <!-- Скрипт программы запускается после разбора HTML и заполняет элементы данными из JSON. -->
+  <script src="js/program.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Ссылка появляется при навигации клавишей Tab и позволяет сразу перейти к содержанию. -->
+<a class="visually-hidden-focusable p-2" href="#content">К содержанию</a>
+<header class="border-bottom">
+  <!-- navbar-expand-md раскрывает меню с ширины 768 px. На узком экране видна кнопка. -->
+  <nav class="navbar navbar-expand-md navbar-light py-3" aria-label="Основное меню">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="images/mark.svg" width="30" height="30" alt=""> Рэгдолл
+      </a>
+      <!-- data-bs-target указывает на блок с id="site-menu". Bootstrap открывает или закрывает его по нажатию. -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+        aria-controls="site-menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <!-- В каждом файле active и aria-current="page" отмечают текущую страницу. -->
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">Главная</a>
+          <a class="nav-link" href="breed.html">О породе</a>
+          <a class="nav-link" href="gallery.html">Галерея</a>
+          <a class="nav-link" href="form.html">Отзыв</a>
+          <a class="nav-link active" href="program.html" aria-current="page">Моя ОП</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container flex-grow-1 py-4 py-md-5" id="content">
+  <header class="mb-4">
+    <h1>Я и моя образовательная программа</h1>
+  </header>
+  <!-- Ссылка с # ведёт к элементу на этой странице с таким же id. -->
+  <nav class="d-flex flex-wrap gap-3 border-top border-bottom py-2 mt-4 small" aria-label="На этой странице">
+    <a href="#program">О программе</a>
+    <a href="#people">Люди</a>
+  </nav>
+  <p id="program-status" class="mt-3" role="status">Загружаем сведения о программе…</p>
+  <noscript><p>Для загрузки сведений включите JavaScript.</p></noscript>
+  <!-- Обёртка скрыта, пока скрипт не заполнит описание и карточки. -->
+  <div id="program-content" hidden>
+    <section class="mt-5" id="program">
+      <!-- JavaScript находит эти элементы по id и подставляет название, описание и адрес программы. -->
+      <h2 id="program-name"></h2>
+      <p id="program-description"></p>
+      <a class="fw-bold" id="program-link">Сайт образовательной программы <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="mt-5" id="people">
+      <h2>Люди</h2>
+      <!-- Сюда скрипт добавляет по одной карточке на человека. Начиная с 768 px Bootstrap ставит три карточки в ряд. -->
+      <div class="row row-cols-1 row-cols-md-3 g-3" id="people-list"></div>
+    </section>
+  </div>
+
+  <!-- Шаблон описывает одну карточку с портретом, ролью, именем и списком ссылок. -->
+  <template id="person-template">
+    <div class="col">
+      <article class="card person-card h-100 p-3">
+        <div class="portrait mb-3" hidden><img class="rounded" width="112" height="112" loading="lazy" alt=""></div>
+        <p class="person-role small text-muted mb-1"></p>
+        <h3 class="h4"></h3>
+        <ul class="person-links list-unstyled text-break mt-2 mb-0"></ul>
+      </article>
+    </div>
+  </template>
+</main>
+<!-- Ссылка #top возвращает к началу страницы. Этот id задан на элементе html. -->
+<footer class="border-top py-3 small text-muted">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Александр Шевцов · КР‑2</span>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

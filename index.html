@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Главная страница. Знакомит с породой, показывает историю и даёт ссылки на другие разделы. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <!-- Браузер на телефоне использует ширину устройства. По ней Bootstrap выбирает раскладку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <!-- Сначала подключается Bootstrap, затем style.css с нашими цветами и шрифтом. -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Скрипт Bootstrap управляет мобильным меню. defer откладывает запуск до разбора HTML. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Ссылка появляется при навигации клавишей Tab и позволяет сразу перейти к содержанию. -->
+<a class="visually-hidden-focusable p-2" href="#content">К содержанию</a>
+<header class="border-bottom">
+  <!-- navbar-expand-md раскрывает меню с ширины 768 px. На узком экране видна кнопка. -->
+  <nav class="navbar navbar-expand-md navbar-light py-3" aria-label="Основное меню">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="images/mark.svg" width="30" height="30" alt=""> Рэгдолл
+      </a>
+      <!-- data-bs-target указывает на блок с id="site-menu". Bootstrap открывает или закрывает его по нажатию. -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+        aria-controls="site-menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <!-- В каждом файле active и aria-current="page" отмечают текущую страницу. -->
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link active" href="index.html" aria-current="page">Главная</a>
+          <a class="nav-link" href="breed.html">О породе</a>
+          <a class="nav-link" href="gallery.html">Галерея</a>
+          <a class="nav-link" href="form.html">Отзыв</a>
+          <a class="nav-link" href="program.html">Моя ОП</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container flex-grow-1 py-4 py-md-5" id="content">
+  <!-- col-lg-5 и col-lg-7 делят строку на заголовок и фото с ширины 992 px. На меньших экранах блоки идут друг под другом. -->
+  <section class="row align-items-center g-4 g-lg-5" aria-labelledby="headline">
+    <div class="col-lg-5">
+      <h1 id="headline" class="display-1">Рэгдолл</h1>
+      <p class="lead text-muted">Голубые глаза, мягкая шерсть и привычка быть рядом. Короткий путеводитель по породе и уходу за ней.</p>
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+        <a class="btn btn-dark" href="breed.html">Узнать о породе</a>
+        <a class="fw-bold" href="gallery.html">Смотреть галерею <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <img class="img-fluid rounded" src="images/hero.jpg" width="1440" height="1080" fetchpriority="high"
+        alt="Рэгдолл с голубыми глазами и белой отметиной на морде сидит у льняной шторы">
+    </div>
+  </section>
+  <!-- Ссылка с # ведёт к элементу на этой странице с таким же id. -->
+  <nav class="d-flex flex-wrap gap-3 border-top border-bottom py-2 mt-4 small" aria-label="На этой странице">
+    <a href="#history">История</a>
+    <a href="#explore">Разделы сайта</a>
+  </nav>
+  <section class="row g-3 mt-4" id="history">
+    <div class="col-md-4"><h2>История породы</h2></div>
+    <div class="col-md-8">
+      <p>Порода появилась в Калифорнии в 1960-х годах. Разведение начала Энн Бейкер. Название Ragdoll переводится как «тряпичная кукла» и отсылает к расслабленной позе, которую некоторые кошки принимают на руках.</p>
+      <a class="fw-bold" href="https://tica.org/breed/ragdoll/">Профиль породы на сайте TICA <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <!-- Здесь href указывает на другую HTML-страницу. Часть после # открывает её сразу на нужном разделе. -->
+  <section class="mt-5" id="explore">
+    <h2>Знакомство с рэгдоллом</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><a class="d-flex justify-content-between gap-2 h-100 border rounded p-3 text-decoration-none" href="breed.html#care">Уход и подготовка дома <span aria-hidden="true">↗</span></a></div>
+      <div class="col-md-4"><a class="d-flex justify-content-between gap-2 h-100 border rounded p-3 text-decoration-none" href="gallery.html#photos">Окрасы в фотографиях <span aria-hidden="true">↗</span></a></div>
+      <div class="col-md-4"><a class="d-flex justify-content-between gap-2 h-100 border rounded p-3 text-decoration-none" href="form.html#review">Отзыв о путеводителе <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+</main>
+<!-- Ссылка #top возвращает к началу страницы. Этот id задан на элементе html. -->
+<footer class="border-top py-3 small text-muted">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Александр Шевцов · КР‑2</span>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

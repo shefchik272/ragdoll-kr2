@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Страница о рэгдоллах. Содержит описание внешности, характера и ухода. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <!-- Браузер на телефоне использует ширину устройства. По ней Bootstrap выбирает раскладку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О породе — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <!-- Сначала подключается Bootstrap, затем style.css с нашими цветами и шрифтом. -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Скрипт Bootstrap управляет мобильным меню. defer откладывает запуск до разбора HTML. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Ссылка появляется при навигации клавишей Tab и позволяет сразу перейти к содержанию. -->
+<a class="visually-hidden-focusable p-2" href="#content">К содержанию</a>
+<header class="border-bottom">
+  <!-- navbar-expand-md раскрывает меню с ширины 768 px. На узком экране видна кнопка. -->
+  <nav class="navbar navbar-expand-md navbar-light py-3" aria-label="Основное меню">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="images/mark.svg" width="30" height="30" alt=""> Рэгдолл
+      </a>
+      <!-- data-bs-target указывает на блок с id="site-menu". Bootstrap открывает или закрывает его по нажатию. -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+        aria-controls="site-menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <!-- В каждом файле active и aria-current="page" отмечают текущую страницу. -->
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">Главная</a>
+          <a class="nav-link active" href="breed.html" aria-current="page">О породе</a>
+          <a class="nav-link" href="gallery.html">Галерея</a>
+          <a class="nav-link" href="form.html">Отзыв</a>
+          <a class="nav-link" href="program.html">Моя ОП</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container flex-grow-1 py-4 py-md-5" id="content">
+  <header class="mb-4">
+    <h1>О породе</h1>
+    <p class="lead text-muted">Как узнать рэгдолла по внешности, чего ждать от характера и как подготовить дом.</p>
+  </header>
+  <!-- Ссылка с # ведёт к элементу на этой странице с таким же id. -->
+  <nav class="d-flex flex-wrap gap-3 border-top border-bottom py-2 mt-4 small" aria-label="На этой странице">
+    <a href="#appearance">Внешность</a>
+    <a href="#character">Характер</a>
+    <a href="#care">Уход</a>
+  </nav>
+  <!-- На широком экране текст занимает семь колонок Bootstrap, фото пять. Класс img-fluid подгоняет фото под ширину колонки. -->
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-7">
+      <section class="mt-5" id="appearance">
+        <h2>Внешность</h2>
+        <p>У рэгдолла крепкое тело, пушистый хвост, голубые глаза и полудлинная шерсть. Уши, морда, лапы и хвост могут быть темнее остального тела. Рисунок зависит от того, где на шерсти появляются белые участки.</p>
+        <a class="fw-bold" href="gallery.html">Посмотреть рисунки шерсти <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="mt-5" id="character">
+        <h2>Характер</h2>
+        <p>Рэгдоллов часто описывают как спокойных и общительных. Они могут ходить за человеком по дому и отдыхать рядом. У каждой кошки свой характер и свой комфортный уровень общения.</p>
+      </section>
+    </div>
+    <div class="col-lg-5">
+      <figure class="mt-lg-5">
+        <img class="img-fluid rounded" src="images/kitten.jpg" width="1200" height="800" alt="Котёнок рэгдолла с белыми передними лапами на вязаном пледе">
+        <figcaption class="small text-muted mt-2">Белые передние лапы у миттеда называют «варежками».</figcaption>
+      </figure>
+    </div>
+  </div>
+  <section class="mt-5" id="care">
+    <h2>Уход и подготовка дома</h2>
+    <ul class="ps-3">
+      <li><strong>Тихий уголок.</strong> Подготовьте место с лежанкой или пледом, где кошка сможет освоиться.</li>
+      <li><strong>Безопасность.</strong> Уберите доступные провода и проверьте, как защищены окна.</li>
+      <li><strong>Шерсть.</strong> Расчёсывайте кошку и уделяйте внимание участкам за ушами.</li>
+      <li><strong>Повседневность.</strong> Поставьте лоток отдельно от мисок и выделите время для игр.</li>
+    </ul>
+  </section>
+</main>
+<!-- Ссылка #top возвращает к началу страницы. Этот id задан на элементе html. -->
+<footer class="border-top py-3 small text-muted">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Александр Шевцов · КР‑2</span>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

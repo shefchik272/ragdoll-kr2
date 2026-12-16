@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Форма отзыва. Браузер проверяет поля и отправляет их на тестовый сервер методом POST. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <!-- Браузер на телефоне использует ширину устройства. По ней Bootstrap выбирает раскладку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отзыв — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <!-- Сначала подключается Bootstrap, затем style.css с нашими цветами и шрифтом. -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Скрипт Bootstrap управляет мобильным меню. defer откладывает запуск до разбора HTML. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Ссылка появляется при навигации клавишей Tab и позволяет сразу перейти к содержанию. -->
+<a class="visually-hidden-focusable p-2" href="#content">К содержанию</a>
+<header class="border-bottom">
+  <!-- navbar-expand-md раскрывает меню с ширины 768 px. На узком экране видна кнопка. -->
+  <nav class="navbar navbar-expand-md navbar-light py-3" aria-label="Основное меню">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="images/mark.svg" width="30" height="30" alt=""> Рэгдолл
+      </a>
+      <!-- data-bs-target указывает на блок с id="site-menu". Bootstrap открывает или закрывает его по нажатию. -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+        aria-controls="site-menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <!-- В каждом файле active и aria-current="page" отмечают текущую страницу. -->
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">Главная</a>
+          <a class="nav-link" href="breed.html">О породе</a>
+          <a class="nav-link" href="gallery.html">Галерея</a>
+          <a class="nav-link active" href="form.html" aria-current="page">Отзыв</a>
+          <a class="nav-link" href="program.html">Моя ОП</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container flex-grow-1 py-4 py-md-5" id="content">
+  <header class="mb-4">
+    <h1>Отзыв о путеводителе</h1>
+    <p class="lead text-muted">Оцените, насколько понятно сайт рассказывает о рэгдоллах.</p>
+  </header>
+  <!-- Ссылка с # ведёт к элементу на этой странице с таким же id. -->
+  <nav class="d-flex flex-wrap gap-3 border-top border-bottom py-2 mt-4 small" aria-label="На этой странице">
+    <a href="#review">Форма</a>
+    <a href="#submission">Что отправляется</a>
+  </nav>
+  <section class="mt-5" id="review">
+    <h2>Оценка сайта</h2>
+    <!-- action задаёт адрес сервера, method="post" передаёт поля в теле запроса, target="_blank" открывает ответ в новой вкладке. -->
+    <form class="review-form border rounded p-3 bg-white" action="https://httpbin.org/post" method="post" target="_blank" rel="noopener" aria-describedby="form-note">
+      <div class="mb-4">
+        <!-- for связывает подпись с полем по id. Сервер получает значение по ключу из name. -->
+        <label class="form-label" for="comment">Что было полезно?</label>
+        <!-- value заполняет поле заранее. required просит браузер проверить, что перед отправкой поле заполнено. -->
+        <input class="form-control" id="comment" name="review_comment" type="text"
+          value="Раздел об окрасах помог различить рисунки шерсти" maxlength="160" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="rating">Оценка от 1 до 10</label>
+        <!-- Браузер проверяет, что введено число от min до max. Начальная оценка задана в value. -->
+        <input class="form-control w-auto" id="rating" name="rating" type="number" min="1" max="10" value="8" required>
+      </div>
+      <!-- У вариантов одинаковый name, поэтому выбрать можно только один. checked выбирает «Да» при открытии страницы. -->
+      <fieldset class="mb-4">
+        <legend class="fs-6">Посоветовали бы сайт?</legend>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" id="recommend-yes" name="recommend" type="radio" value="yes" checked required>
+          <label class="form-check-label" for="recommend-yes">Да</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" id="recommend-no" name="recommend" type="radio" value="no">
+          <label class="form-check-label" for="recommend-no">Нет</label>
+        </div>
+      </fieldset>
+      <!-- Кнопка запускает встроенную проверку и отправку формы. JavaScript для этого не требуется. -->
+      <button class="btn btn-dark" type="submit">Отправить отзыв</button>
+      <p class="small text-muted mt-3 mb-0" id="form-note">Ответ тестового сервера откроется в новой вкладке.</p>
+    </form>
+  </section>
+  <section class="mt-5" id="submission">
+    <h2>Что отправляется</h2>
+    <p>Текст отзыва, оценка и выбранный ответ отправляются методом POST. Сервис httpbin возвращает полученные значения в разделе <code>form</code>. Используйте тестовый отзыв без личных данных.</p>
+  </section>
+</main>
+<!-- Ссылка #top возвращает к началу страницы. Этот id задан на элементе html. -->
+<footer class="border-top py-3 small text-muted">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Александр Шевцов · КР‑2</span>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

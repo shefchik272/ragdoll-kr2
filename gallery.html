@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Галерея. Сетка и шаблон заданы в HTML, а gallery.js строит шесть карточек из data/photos.json. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <!-- Браузер на телефоне использует ширину устройства. По ней Bootstrap выбирает раскладку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <!-- Сначала подключается Bootstrap, затем style.css с нашими цветами и шрифтом. -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Скрипт Bootstrap управляет мобильным меню. defer откладывает запуск до разбора HTML. -->
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <!-- Скрипт галереи запускается после разбора HTML, поэтому шаблон и список уже доступны. -->
+  <script src="js/gallery.js" defer></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<!-- Ссылка появляется при навигации клавишей Tab и позволяет сразу перейти к содержанию. -->
+<a class="visually-hidden-focusable p-2" href="#content">К содержанию</a>
+<header class="border-bottom">
+  <!-- navbar-expand-md раскрывает меню с ширины 768 px. На узком экране видна кнопка. -->
+  <nav class="navbar navbar-expand-md navbar-light py-3" aria-label="Основное меню">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+        <img src="images/mark.svg" width="30" height="30" alt=""> Рэгдолл
+      </a>
+      <!-- data-bs-target указывает на блок с id="site-menu". Bootstrap открывает или закрывает его по нажатию. -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+        aria-controls="site-menu" aria-expanded="false" aria-label="Открыть или закрыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-menu">
+        <!-- В каждом файле active и aria-current="page" отмечают текущую страницу. -->
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="index.html">Главная</a>
+          <a class="nav-link" href="breed.html">О породе</a>
+          <a class="nav-link active" href="gallery.html" aria-current="page">Галерея</a>
+          <a class="nav-link" href="form.html">Отзыв</a>
+          <a class="nav-link" href="program.html">Моя ОП</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="container flex-grow-1 py-4 py-md-5" id="content">
+  <header class="mb-4">
+    <h1>Галерея</h1>
+    <p class="lead text-muted">Три рисунка шерсти и детали, по которым их проще различать.</p>
+  </header>
+  <!-- Ссылка с # ведёт к элементу на этой странице с таким же id. -->
+  <nav class="d-flex flex-wrap gap-3 border-top border-bottom py-2 mt-4 small" aria-label="На этой странице">
+    <a href="#photos">Карточки</a>
+    <a href="#illustrations">Об иллюстрациях</a>
+  </nav>
+  <section class="mt-5" id="photos">
+    <h2>Рисунки и детали</h2>
+    <!-- Показываем статус до загрузки. Скрипт скрывает его после вставки карточек или пишет сюда об ошибке. -->
+    <p id="gallery-status" class="mt-2" role="status">Загружаем карточки…</p>
+    <!-- Скрипт добавляет карточки в этот список. Сетка Bootstrap показывает одну, две или три карточки в ряд в зависимости от ширины. -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="photo-list"></div>
+    <noscript><p>Для загрузки карточек включите JavaScript.</p></noscript>
+  </section>
+  <section class="mt-5" id="illustrations">
+    <h2>Об иллюстрациях</h2>
+    <p>Снимки сгенерированы для этого проекта. Первые три показывают рисунки шерсти, остальные помогают рассмотреть отдельные признаки.</p>
+    <a class="fw-bold" href="https://tica.org/breed/ragdoll/">Описание породы на сайте TICA <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <!-- Браузер хранит шаблон отдельно от видимой страницы. JavaScript копирует его и заполняет данными для каждого снимка. -->
+  <template id="photo-template">
+    <div class="col">
+      <article class="card photo-card h-100">
+        <!-- loading="lazy" разрешает браузеру отложить загрузку изображений, которые пока далеко за пределами экрана. -->
+        <img class="card-img-top img-fluid" loading="lazy" decoding="async" width="1536" height="1024" alt="">
+        <div class="card-body">
+          <h3 class="h4"></h3>
+          <p class="card-text text-muted"></p>
+        </div>
+      </article>
+    </div>
+  </template>
+</main>
+<!-- Ссылка #top возвращает к началу страницы. Этот id задан на элементе html. -->
+<footer class="border-top py-3 small text-muted">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Александр Шевцов · КР‑2</span>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>
